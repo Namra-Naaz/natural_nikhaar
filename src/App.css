@@ -1,38 +1,186 @@
-.App {
-  text-align: center;
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #ffe4ec, #fff);
+  color: #444;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.app-container {
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #ffb6c1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  margin: 0 1rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ffe4ec;
+}
+
+/* Home */
+.hero {
+  text-align: center;
+  padding: 4rem 1rem;
+  animation: fadeIn 1s ease-in;
+}
+
+.hero h2 {
+  color: #d63384;
+  font-size: 2.5rem;
+}
+
+.shop-btn {
+  margin-top: 1.5rem;
+  background-color: #ff4d88;
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.6rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.shop-btn:hover {
+  transform: scale(1.1);
+  background-color: #ff1a66;
+}
+
+/* Products */
+.products {
+  text-align: center;
+  padding: 2rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.product-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  padding: 1rem;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* Product grid images */
+.product-card img {
+  width: 100%;          /* fill the card width */
+  height: 250px;        /* fixed height for consistency */
+  object-fit: cover;    /* crop/scale images to fill box without distortion */
+  border-radius: 15px;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;       /* cover the whole viewport */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  z-index: 1000;         /* VERY IMPORTANT: above footer */
+  animation: fadeIn 0.3s;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 15px;
+  max-width: 500px;
+  width: 90%;
+  padding: 1.5rem;
+  text-align: center;
+  position: relative;
+  max-height: 90vh;       /* ensures scroll if content too tall */
+  overflow-y: auto;
+  z-index: 1001;          /* above overlay just in case */
+}
+
+
+/* Modal image */
+.modal-img {
+  width: 100%;
+  height: 300px;        /* consistent height in modal */
+  object-fit: cover;    /* keeps the aspect ratio and crops extra */
+  border-radius: 10px;
+}
+
+.buy-btn {
+  background: #ff4d88;
   color: white;
+  border: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.3s;
 }
 
-.App-link {
-  color: #61dafb;
+.buy-btn:hover {
+  background: #ff1a66;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Buttons inside modal */
+.close-btn, .next-btn, .prev-btn {
+  background: none;
+  border: none;
+  color: #d63384;
+  font-size: 1.5rem;
+  cursor: pointer;
+  position: absolute;
+  z-index: 1002;          /* make sure buttons are clickable */
+}
+
+.close-btn { right: 1rem; }
+.prev-btn { left: -2rem; top: 50%; }
+.next-btn { right: -2rem; top: 50%; }
+
+/* Footer */
+.footer {
+  margin-top: auto;
+  background-color: #ffb6c1;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  position: sticky;
+  bottom: 0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }

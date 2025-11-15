@@ -1,0 +1,68 @@
+/* Sticky footer wrapper */
+body, html {
+  height: 100%;
+}
+
+#root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------- FOOTER ---------------- */
+.footer {
+  width: 100%;
+  background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+  color: #fff;
+  padding: 10px 0;          /* Very narrow height */
+  text-align: center;
+  margin-top: auto;         /* Sticks footer at bottom */
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.1);
+}
+
+.footer-content {
+  max-width: 500px;        /* Narrow content */
+  margin: 0 auto;
+  line-height: 1.2;        /* Reduce vertical gaps */
+}
+
+/* Text styles with minimum spacing */
+.footer-logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.footer-quote {
+  font-style: italic;
+  margin: 2px 0;           /* VERY small gap */
+  font-size: 14px;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;               /* Smaller gap between icons */
+  margin: 3px 0;
+}
+
+.social-icons a {
+  color: #fff;
+  font-size: 18px;
+  transition: 0.2s ease;
+}
+
+.social-icons a:hover {
+  transform: scale(1.1);
+  color: #ff69b4;
+}
+
+.footer-bottom {
+  margin: 0;
+  font-size: 12px;
+}
+
+.heart {
+  color: #ff1493;
+}

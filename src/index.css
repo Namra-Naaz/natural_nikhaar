@@ -11,3 +11,38 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+.product-details {
+  padding: 20px;
+  text-align: center;
+}
+
+.slider-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.slider-img {
+  border-radius: 10px;
+}
+
+.description {
+  max-width: 400px;
+  margin: 10px auto;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 20px;
+  margin-top: 5px;
+}
+
+.buy-btn {
+  padding: 12px 20px;
+  margin-top: 10px;
+  background: #ff4da6;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
