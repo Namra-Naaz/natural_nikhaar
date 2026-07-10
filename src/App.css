@@ -1,3 +1,15 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden !important;  /* <– FIXES the right-side gap */
+}
+
+
+
 body {
   margin: 0;
   font-family: 'Poppins', sans-serif;
@@ -5,20 +17,22 @@ body {
   color: #444;
 }
 
-.app-container {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
+
 
 /* Navbar */
 .navbar {
+  width: 100%;
+  max-width: 100%;
   background-color: #ffb6c1;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+  top: 0;
+  z-index: 1000;
+ 
 }
 
 .logo {
@@ -41,6 +55,7 @@ body {
 
 /* Home */
 .hero {
+  
   text-align: center;
   padding: 4rem 1rem;
   animation: fadeIn 1s ease-in;
@@ -53,7 +68,7 @@ body {
 
 .shop-btn {
   margin-top: 1.5rem;
-  background-color: #ff4d88;
+  background-color: #e436b0;
   color: #fff;
   border: none;
   padding: 0.8rem 1.6rem;
@@ -64,13 +79,14 @@ body {
 
 .shop-btn:hover {
   transform: scale(1.1);
-  background-color: #ff1a66;
+  background-color: #ff6ac1;
 }
 
 /* Products */
 .products {
   text-align: center;
   padding: 2rem;
+  
 }
 
 .product-grid {
@@ -87,6 +103,7 @@ body {
   padding: 1rem;
   cursor: pointer;
   transition: transform 0.3s, box-shadow 0.3s;
+
 }
 
 .product-card:hover {
@@ -118,7 +135,7 @@ body {
 }
 
 .modal-content {
-  background: white;
+  background: rgb(255, 255, 255);
   border-radius: 15px;
   max-width: 500px;
   width: 90%;
@@ -127,17 +144,24 @@ body {
   position: relative;
   max-height: 90vh;       /* ensures scroll if content too tall */
   overflow-y: auto;
-  z-index: 1001;          /* above overlay just in case */
+  z-index: 1001;    /* above overlay just in case */ 
+ 
+  margin: 0 auto;     
+  display: block;
+  height:  100%;
+
 }
-
-
-/* Modal image */
 .modal-img {
-  width: 100%;
-  height: 300px;        /* consistent height in modal */
-  object-fit: cover;    /* keeps the aspect ratio and crops extra */
+  width: 100%;            /* fills modal width */
+  height: auto;          /* responsive height for screen */
+  object-fit: contain;    /* show full image without cropping */
   border-radius: 10px;
+  background: #f5f5f5;    /* optional: shows background if image doesn't fill */
+  display: block;
+  object-fit: cover;
+  border-radius: 15px 15px 15px 15px;
 }
+
 
 .buy-btn {
   background: #ff4d88;
@@ -168,19 +192,125 @@ body {
 .prev-btn { left: -2rem; top: 50%; }
 .next-btn { right: -2rem; top: 50%; }
 
-/* Footer */
-.footer {
-  margin-top: auto;
-  background-color: #ffb6c1;
-  color: white;
-  text-align: center;
-  padding: 1rem;
-  position: sticky;
-  bottom: 0;
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
 }
+
+.main-content {
+  flex: 1;
+  padding: 0;
+  margin: 0;
+}
+
 
 /* Animations */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* Default — Laptop/Desktop */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Tablets or smaller laptops */
+@media (max-width: 1200px) {
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Large phones / small tablets */
+@media (max-width: 430px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Small phones */
+@media (max-width: 360px) {
+  .product-grid {
+    grid-template-columns: 1fr;   /* FORCE 1 item per row */
+  }
+}
+
+.product-card h3 {
+  color: #000000;
+  font-family: 'Poppins', 'Arial', sans-serif;
+  font-weight: 530;          /* bold */
+  font-size: 19px;
+  letter-spacing: 0.5px;
+  margin: 10px 0 6px 0;
+  text-align: center;
+  
+}
+
+.product-card h3:hover {
+  color: #444444;            /* subtle dark gray on hover */
+  transform: scale(1.02);
+}
+
+body {
+  padding-top: 50px; /* height of the navbar */
+}
+
+.category-menu {
+  height: 40px;
+  display: flex;
+  gap: 15px;               /* space between links */
+  background: rgba(155, 81, 224, 0.8);  /* semi-transparent purple background */
+  padding: 10px 20px;
+  border-radius: 25px;
+  justify-content: center;  /* center the menu */
+  flex-wrap: wrap;          /* wrap if screen is small */
+  margin-bottom: 30px;
+}
+
+.category-link {
+  color: #fff;             /* white text */
+  text-decoration: none;    /* remove underline */
+  padding: 2px 16px;
+ 
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1); /* slightly lighter background */
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.category-link:hover {
+  background: rgba(255, 255, 255, 0.3); /* highlight on hover */
+  transform: scale(1.05);
+}
+
+/* ---------------- FOOTER FIX FOR SHORT PAGES ---------------- */
+body > #root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* full viewport height */
+}
+
+body > #root > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* lets content grow */
+}
+
+.main-content {
+  flex: 1; /* fills remaining space between navbar & footer */
 }

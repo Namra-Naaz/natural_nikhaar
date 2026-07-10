@@ -1,0 +1,93 @@
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  row-gap: 20px;             
+  padding-bottom: 70px;         
+  justify-items: center;  
+}
+
+.card {
+  position: relative;
+  width: 140px;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+ 
+}
+
+/* Image fits perfectly */
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&display=swap');
+.card-body {
+  position: absolute !important;
+  bottom: 2px !important;     /* distance from bottom */
+  left: 2px !important;       /* distance from left */
+
+  color: #eb4cd0 !important;
+  font-family: "Playfair Display", serif !important;
+  font-size: 1rem !important;   /* smaller font */
+  font-weight: 500 !important;
+  font-style: italic !important;
+
+  background-color: rgb(255, 254, 255) !important; /* semi-transparent */
+  padding: 0 3px !important;      /* minimal padding */
+  line-height: 1 !important;       /* tight vertical fit */
+  border-radius: 7px !important;
+
+  display: inline-block !important; 
+  height: auto !important;
+  max-height: 1em !important;      /* restrict height */
+  overflow: hidden !important;     /* remove any extra space */
+  
+}
+
+
+
+
+
+
+/* 📱 MOBILE — 2 cards per row, bigger size */
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr); /* exactly 2 columns */
+    column-gap: 10px;  /* more space between columns */
+    row-gap: 30px;     /* less space between rows */
+  }
+
+  .card {
+    width: 160px;      /* bigger cards on phone */
+  }
+}
+
+
+/* 💻 LAPTOP — Horizontal scroll container */
+@media (min-width: 1000px) {
+  .card-grid {
+    display: flex;
+    overflow-x: auto;        /* enables horizontal scroll */
+    gap: 16px;
+    padding-bottom: 10px;
+    scroll-behavior: smooth; /* smooth scroll */
+    white-space: nowrap;
+  }
+
+  .card {
+    flex: 0 0 180px;         /* fixed size card in a row */
+    height: 180px;
+  }
+
+  /* Hide scrollbar (optional) */
+  .card-grid::-webkit-scrollbar {
+    height: 8px;
+  }
+}
+
+
+

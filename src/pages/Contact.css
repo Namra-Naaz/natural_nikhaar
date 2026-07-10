@@ -1,0 +1,100 @@
+.contact-container {
+  padding: 30px;
+  text-align: center;
+  background: #fef6ff;
+  min-height: 100vh;
+}
+
+.contact-title {
+  font-size: 34px;
+  font-weight: 600;
+  color: #d81b60;
+  text-align: center;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+
+ 
+}
+/* 
+.contact-subtitle {
+  font-size: 18px;
+  color: #444;
+  max-width: 600px;
+  margin: auto;
+} */
+.contact-subtitle {
+  font-size: 18px;
+  color: #444;
+  max-width: 650px;
+  margin: 10px auto 20px auto;
+  line-height: 1.6;
+  text-align: center;
+  font-style: italic;
+  padding: 0 10px;
+}
+
+
+.social-section {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+/* .social-card {
+  background: rgb(253, 222, 253);
+  width: 150px;
+  padding: 20px;
+  border-radius: 20px;
+  text-decoration: none;
+  color: black;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s ease;
+  text-align: center;
+} */
+
+.social-card {
+  background: rgb(253, 222, 253);
+  padding: 15px 20px;
+  border-radius: 20px;
+  text-decoration: none;
+  color: black;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s ease;
+  text-align: center;
+  display: inline-block;      /* 👈 auto width */
+  white-space: nowrap;        /* 👈 keeps card tight */
+}
+
+
+.social-card:hover {
+  transform: scale(1.08);
+}
+
+.social-card img {
+  width: 45px;
+  height: 45px;
+  margin-bottom: 8px;
+}
+
+/* Form Box */
+.form-box {
+  margin-top: 40px;
+  max-width: 800px;
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0px 5px 20px rgba(0,0,0,0.1);
+  margin-left: auto;
+  margin-right: auto;
+}
+.byline {
+  margin-top: -10px;
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #555;
+  text-align: center;
+  font-style: italic;
+}

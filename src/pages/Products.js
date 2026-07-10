@@ -1,114 +1,144 @@
 
-import React, { useState } from "react";
+import React, { useEffect } from "react";
 import { products } from "../data";
-import { FaTimes, FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { useNavigate, useLocation } from "react-router-dom";
+
 
 function Products() {
-  const [selectedIndex, setSelectedIndex] = useState(null); // selected product index
-  const [selectedImageIndex, setSelectedImageIndex] = useState(0); // selected image index for modal
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  const openModal = (index) => {
-    setSelectedIndex(index);
-    setSelectedImageIndex(0); // start from first image
+  // Get search query
+  const query = new URLSearchParams(location.search).get("search") || "";
+
+  // Filter products based on search
+  const filteredProducts = products.filter((item) =>
+    item.name.toLowerCase().includes(query.toLowerCase())
+  );
+
+  const openImageViewer = (product) => {
+    navigate("/image-viewer", {
+      state: {
+        images: product.images,
+        name: product.name,
+        description: product.description,
+        price: product.price,
+        formLink: product.formLink,
+        index: 0,
+      },
+    });
   };
 
-  const closeModal = () => setSelectedIndex(null);
+  // -------- SECTION GROUPING LOGIC --------
+  const sections = [
+    { title: "Face Cream", range: [1, 3] },
+    { title: "Hair Care", range: [4, 9] },
+    { title: "Bath & Soaps", range: [10, 20] },
+    { title: "Perfumes", range: [21, 23] },
+    { title: "Serums", range: [24, 27] },
+    { title: "Face Wash", range: [28, 29] },
+    { title: "Lip", range: [30, 33] },
+    { title: "Body Care", range: [34, 36] },
+  ];
 
-  // Navigate between products
-  const nextProduct = () =>
-    setSelectedIndex((i) => (i + 1) % products.length);
-  const prevProduct = () =>
-    setSelectedIndex((i) => (i === 0 ? products.length - 1 : i - 1));
+  // Function to filter products by section ID range
+  const getSectionProducts = (min, max) => {
+    return filteredProducts.filter((item) => item.id >= min && item.id <= max);
+  };
 
-  // Navigate images inside modal
-  const nextImage = () => {
-    if (selectedIndex !== null) {
-      setSelectedImageIndex(
-        (i) => (i + 1) % products[selectedIndex].images.length
-      );
+  // Scroll to anchor on location change (handles navigation with hash)
+  useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.replace("#", "");
+      // try immediate find
+      const scrollToId = () => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          return true;
+        }
+        return false;
+      };
+
+      if (!scrollToId()) {
+        // retry shortly in case DOM isn't ready
+        const t = setTimeout(() => {
+          scrollToId();
+        }, 120);
+        // cleanup
+        return () => clearTimeout(t);
+      }
     }
-  };
-  const prevImage = () => {
-    if (selectedIndex !== null) {
-      setSelectedImageIndex(
-        (i) =>
-          i === 0
-            ? products[selectedIndex].images.length - 1
-            : i - 1
-      );
-    }
-  };
+    // no dependency on location.hash only so it runs for all location changes
+  }, [location]);
 
   return (
     <div className="products">
-      <h2>Our Beauty Collection 💕</h2>
-      <div className="product-grid">
-        {products.map((item, index) => (
-          <div
-            key={item.id}
-            className="product-card"
-            onClick={() => openModal(index)}
-            style={{ cursor: "pointer" }}
-          >
-            <img
-              src={item.images?.[0] || "/images/default.jpeg"}
-              alt={item.name}
-            />
-            <h3>{item.name}</h3>
-            <p>{item.price}</p>
-          </div>
-        ))}
-      </div>
+      <h2 style={{ textAlign: "center", marginTop: "20px" }}>
+        Our Beauty Collection 💕
+      </h2>
 
-      {selectedIndex !== null && (
-        <div className="modal-overlay">
-          <div className="modal-content">
-            <button className="close-btn" onClick={closeModal}>
-              <FaTimes />
-            </button>
-
-            {/* Image navigation */}
-            <button className="prev-btn" onClick={prevImage}>
-              <FaArrowLeft />
-            </button>
-
-            <img
-              src={
-                products[selectedIndex].images[selectedImageIndex]
-              }
-              alt={products[selectedIndex].name}
-              className="modal-img"
-            />
-
-            <button className="next-btn" onClick={nextImage}>
-              <FaArrowRight />
-            </button>
-
-            {/* Product info */}
-            <div className="modal-info">
-              <h3>{products[selectedIndex].name}</h3>
-              <p>{products[selectedIndex].description}</p>
-              <p className="price">{products[selectedIndex].price}</p>
-              <a
-                href="https://forms.gle/your-google-form-link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <button className="buy-btn">Buy Now 💖</button>
-              </a>
-            </div>
-
-            {/* Product navigation */}
-            <div className="product-nav">
-              <button onClick={prevProduct}>Previous Product</button>
-              <button onClick={nextProduct}>Next Product</button>
-            </div>
-          </div>
-        </div>
+      {/* If no products found */}
+      {filteredProducts.length === 0 && (
+        <p style={{ textAlign: "center", marginTop: "30px", fontSize: "18px" }}>
+          No products found 🔍
+        </p>
       )}
+
+      {/* Render Sections */}
+      {sections.map((section) => {
+        const sectionProducts = getSectionProducts(
+          section.range[0],
+          section.range[1]
+        );
+
+        if (sectionProducts.length === 0) return null;
+
+        // create a safe id (no spaces/symbols)
+        const id = section.title.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+
+        return (
+          <div key={section.title} style={{ marginTop: "40px" }}>
+            {/* SECTION HEADING */}
+            <h2
+              id={id}
+              style={{
+                textAlign: "left",
+                fontSize: "24px",
+                marginBottom: "15px",
+                background: "linear-gradient(90deg, #ff8fc2, #9b51e0)",
+                color: "white",
+                padding: "10px 20px",
+                borderRadius: "8px",
+                width: "fit-content",
+              }}
+            >
+              {section.title}
+            </h2>
+
+            {/* PRODUCT GRID */}
+            <div className="product-grid">
+              {sectionProducts.map((item) => (
+                <div
+                  key={item.id}
+                  className="product-card"
+                  style={{ cursor: "pointer" }}
+                >
+                  <img
+                    src={item.images?.[0] || "/images/default.jpeg"}
+                    alt={item.name}
+                    onClick={() => openImageViewer(item)}
+                  />
+                  <h3>{item.name}</h3>
+                  <p>{item.price}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
 
 export default Products;
-
